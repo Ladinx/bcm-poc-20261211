@@ -18,10 +18,10 @@
     line('app.scopes', ((ctx.permissions && ctx.permissions.scopes) || []).join(','));
     return bridge.callBridge('fetchProduct', {
       product: 'confluence',
-      restPath: '/wiki/rest/api/user/current',
+      restPath: '/wiki/rest/api/user?accountId=' + encodeURIComponent(ctx.accountId),
       fetchRequestInit: { method: 'GET', headers: [['Accept', 'application/json']] }
     }).then(function (u) {
-      try { line('display name', JSON.parse(u.body).displayName); } catch (e) {}
+      try { line('display name', JSON.parse(u.body).displayName); } catch (e) { line('display name', 'parse-error'); }
     }).catch(function () {}).then(function () {
       return bridge.callBridge('fetchProduct', {
         product: 'confluence',
