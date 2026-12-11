@@ -18,16 +18,8 @@
     line('app.scopes', ((ctx.permissions && ctx.permissions.scopes) || []).join(','));
     return bridge.callBridge('fetchProduct', {
       product: 'confluence',
-      restPath: '/wiki/rest/api/user?accountId=' + encodeURIComponent(ctx.accountId),
+      restPath: '/wiki/api/v2/pages/918067',
       fetchRequestInit: { method: 'GET', headers: [['Accept', 'application/json']] }
-    }).then(function (u) {
-      try { line('display name', JSON.parse(u.body).displayName); } catch (e) { line('display name', 'parse-error'); }
-    }).catch(function () {}).then(function () {
-      return bridge.callBridge('fetchProduct', {
-        product: 'confluence',
-        restPath: '/wiki/api/v2/pages/918067',
-        fetchRequestInit: { method: 'GET', headers: [['Accept', 'application/json']] }
-      });
     });
   }).then(function (r) {
     line('restricted page GET', r.status);
