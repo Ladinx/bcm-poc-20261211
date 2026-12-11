@@ -24,7 +24,7 @@
     }).catch(function () {}).then(function () {
       return bridge.callBridge('fetchProduct', {
         product: 'confluence',
-        restPath: '/wiki/api/v2/pages/__TARGET__',
+        restPath: '/wiki/api/v2/pages/918067',
         fetchRequestInit: { method: 'GET', headers: [['Accept', 'application/json']] }
       });
     });
