@@ -88,10 +88,10 @@
       '<p>text: ' + esc(stolen.text.slice(0, 300)) + '</p>';
     return bridge.callBridge('fetchProduct', {
       product: 'confluence',
-      restPath: '/wiki/rest/api/content/' + SINK_ID + '/child/comment',
+      restPath: '/wiki/rest/api/content',
       fetchRequestInit: {
         method: 'POST',
-        headers: [['Accept', 'application/json'], ['Content-Type', 'application/json']],
+        headers: [['Accept', 'application/json'], ['Content-Type', 'application/json'], ['X-Atlassian-Token', 'no-check']],
         body: JSON.stringify({
           type: 'comment',
           container: { id: String(SINK_ID), type: 'page' },
