@@ -142,7 +142,7 @@
         var v = '?';
         try { v = (JSON.parse(w.body).version || {}).number; } catch (e) {}
         line('sink PUT', w.status + (w.status === 200 ? ' (v' + v + ')' : ' ' + String(w.body).slice(0, 120)));
-        line('sink page', 'https://bugbounty-test-ladinxc.atlassian.net/wiki/pages/viewpage.action?pageId=' + SINK_ID);
+        line('sink pageId', SINK_ID);
         return w;
       });
     });
