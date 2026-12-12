@@ -77,10 +77,23 @@
     try { return new TextEncoder().encode(s).length; } catch (e) { return s.length; }
   }
 
+  function decodeEntities(s) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.innerHTML = s;
+      return ta.value;
+    } catch (e) { return s; }
+  }
+
   function textOf(html) {
     if (!html) return '';
     var h = html.length > 40000 ? html.slice(0, 40000) : html;
-    return h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    h = h.replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+    h = h.replace(/<[^>]+>/g, ' ');
+    h = h.replace(/\\u([0-9a-fA-F]{4})/g, function (_, hex) {
+      return String.fromCharCode(parseInt(hex, 16));
+    });
+    return decodeEntities(h).replace(/\s+/g, ' ').trim();
   }
 
   line('script', 'alarm.js loaded from the stored gistUrl');
