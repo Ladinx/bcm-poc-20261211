@@ -1,0 +1,7 @@
+@startuml
+title GFC PlantUML probe
+note left
+  <span id="gfc-puml">PUML_MARKER</span>
+end note
+rectangle "box" as b
+@enduml

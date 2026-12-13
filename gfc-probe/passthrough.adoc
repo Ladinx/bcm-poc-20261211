@@ -1,0 +1,10 @@
+= GFC AsciiDoc probe
+
+Paragraph with passthrough:
+
+++++
+<span id="gfc-adoc">ADOC_MARKER</span>
+<img src=x id="gfc-adoc-img" onerror="window.__gfcAdoc=1">
+++++
+
+end.
