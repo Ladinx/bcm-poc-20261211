@@ -1,5 +1,0 @@
-h1. GFC textile probe
-
-<span id="gfc-textile">TEXTILE</span>
-
-<img src=x id="gfc-textile-img" onerror="window.__gfcTextile=1">

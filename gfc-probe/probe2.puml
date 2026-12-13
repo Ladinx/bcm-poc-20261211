@@ -1,4 +1,0 @@
-@startuml
-Alice -> Bob: hello
-note right: <span id="gfc-puml">PUML</span>
-@enduml
